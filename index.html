@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RealDam BD // No-BS Tech Price Reality Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Real<span class="accent">Dam</span> BD</span>
+    </div>
+    <nav class="nav">
+      <a href="#checker" class="active">Checker</a>
+      <a href="#database">Price List</a>
+      <a href="#submit">Submit</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill">BANGLADESH TECH PRICE REALITY CHECK</div>
+      <h1>Fake Discount Dhoro. <span class="accent">Asol Dam</span> Jano.</h1>
+      <p class="hero-sub">
+        Online shop-e 5,000 takar jinish 9,000 likhe 4,800 "offer" dewa khub common.
+        Order korar age real market price ar discount-er sottyo ekhane check koro.
+      </p>
+    </section>
+
+    <!-- 1. FAKE DISCOUNT DETECTOR -->
+    <section id="checker" class="card checker-card">
+      <div class="card-head">
+        <h2>1. Fake Discount Detector</h2>
+        <p class="muted">Shop-er "Previous/Regular Price", "Offer Price", ar jodi jano "Real Market Price" bosao.</p>
+      </div>
+
+      <form id="checkerForm" class="checker-form">
+        <div class="field">
+          <label for="shopRegular">Shop Regular / Cut Price (৳)</label>
+          <input type="number" id="shopRegular" placeholder="e.g. 9000" required min="1" />
+        </div>
+        <div class="field">
+          <label for="shopOffer">Shop Offer Price (৳)</label>
+          <input type="number" id="shopOffer" placeholder="e.g. 4800" required min="1" />
+        </div>
+        <div class="field">
+          <label for="realMarket">Real Market Price (৳) <span class="tiny">(Optional)</span></label>
+          <input type="number" id="realMarket" placeholder="e.g. 4500" min="1" />
+        </div>
+        <button type="submit" class="btn btn-primary">Check Reality</button>
+      </form>
+
+      <div id="checkerResult" class="result-box hidden"></div>
+    </section>
+
+    <!-- 2. PRICE REALITY DATABASE -->
+    <section id="database" class="section">
+      <div class="section-head">
+        <div>
+          <h2>2. BD Tech Price Reality List</h2>
+          <p class="muted">Popular phone, earphone, keyboard, ar gadget-er sample market range (BDT).</p>
+        </div>
+        <div class="filters">
+          <input type="text" id="searchInput" class="input" placeholder="Search product..." />
+          <select id="categoryFilter" class="input">
+            <option value="all">All Categories</option>
+            <option value="Phone">Phone</option>
+            <option value="Audio">Audio</option>
+            <option value="Keyboard">Keyboard</option>
+            <option value="Accessory">Accessory</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+    <!-- 3. SUBMIT / REPORT FAKE DISCOUNT -->
+    <section id="submit" class="card submit-card">
+      <div class="card-head">
+        <h2>3. Add / Report a Price (Local Demo)</h2>
+        <p class="muted">
+          Ei entry-ta tor browser-er <code>localStorage</code>-e save hobe (instant update). Real crowd-sourced site korte chaile pore Google Form ba Firebase add kora jabe.
+        </p>
+      </div>
+
+      <form id="submitForm" class="checker-form">
+        <div class="field">
+          <label for="pName">Product Name</label>
+          <input type="text" id="pName" placeholder="e.g. Redmi Buds 6 Play" required />
+        </div>
+        <div class="field">
+          <label for="pCat">Category</label>
+          <select id="pCat">
+            <option value="Audio">Audio</option>
+            <option value="Phone">Phone</option>
+            <option value="Keyboard">Keyboard</option>
+            <option value="Accessory">Accessory</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pReal">Real Market Price (৳)</label>
+          <input type="number" id="pReal" placeholder="e.g. 1650" required min="1" />
+        </div>
+        <div class="field">
+          <label for="pFake">Fake Shop Price Seen (৳)</label>
+          <input type="number" id="pFake" placeholder="e.g. 2990" required min="1" />
+        </div>
+        <button type="submit" class="btn btn-outline">Save to List</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>RealDam BD &copy; <span id="year"></span> — Prices are reference estimates; always verify before buying.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
